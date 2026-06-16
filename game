@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Fiber Game</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 40px auto; padding: 20px; }
+    button { display: block; margin: 10px 0; padding: 12px; width: 100%; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<h1>Did You Hit 30g Fibre Today?</h1>
+
+<div id="question"></div>
+<div id="options"></div>
+
+<div id="result" class="hidden"></div>
+
+<script>
+const questions = [
+  {
+    text: "Do you think you had enough fibre today?",
+    options: [
+      { label: "Yes, I smashed it", fibre: 0 },
+      { label: "Maybe", fibre: 0 },
+      { label: "Not even close", fibre: 0 },
+      { label: "I have no idea", fibre: 0 }
+    ]
+  },
+  {
+    text: "What did you have for breakfast?",
+    options: [
+      { label: "Oats or porridge", fibre: 5 },
+      { label: "Toast/cereal", fibre: 2 },
+      { label: "Eggs only", fibre: 0 },
+      { label: "Skipped breakfast", fibre: 0 }
+    ]
+  },
+  {
+    text: "Did you eat fruit today?",
+    options: [
+      { label: "None", fibre: 0 },
+      { label: "1 fruit", fibre: 3 },
+      { label: "2 fruits", fibre: 6 },
+      { label: "3+ fruits", fibre: 9 }
+    ]
+  },
+  {
+    text: "How many vegetables did you eat?",
+    options: [
+      { label: "None", fibre: 0 },
+      { label: "A little", fibre: 2 },
+      { label: "1–2 handfuls", fibre: 5 },
+      { label: "3+ handfuls", fibre: 8 }
+    ]
+  },
+  {
+    text: "Any beans, lentils, chickpeas, dal or peas?",
+    options: [
+      { label: "None", fibre: 0 },
+      { label: "Small portion", fibre: 5 },
+      { label: "Good portion", fibre: 8 },
+      { label: "Big portion", fibre: 12 }
+    ]
+  },
+  {
+    text: "Any nuts or seeds?",
+    options: [
+      { label: "None", fibre: 0 },
+      { label: "Small handful", fibre: 2 },
+      { label: "Chia/flax seeds", fibre: 5 },
+      { label: "Both nuts and seeds", fibre: 7 }
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let totalFibre = 0;
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById("question").innerHTML = `<h2>${q.text}</h2>`;
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  q.options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option.label;
+    btn.onclick = () => {
+      totalFibre += option.fibre;
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    };
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function showResult() {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("options").classList.add("hidden");
+
+  let title = "";
+
+  if (totalFibre < 10) title = "Fibre Ghost";
+  else if (totalFibre < 18) title = "Trying But Struggling";
+  else if (totalFibre < 25) title = "Not Bad Tbf";
+  else if (totalFibre < 30) title = "Almost There";
+  else title = "Fibre Legend";
+
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("result").innerHTML = `
+    <h2>${title}</h2>
+    <p>You ate around <strong>${totalFibre}g fibre</strong> today.</p>
+    <p>The UK recommendation is around <strong>30g per day</strong>.</p>
+    <p>Easy fix: add oats, fruit, vegetables, lentils, chickpeas, chia or beans tomorrow.</p>
+    <button onclick="location.reload()">Play again</button>
+  `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
